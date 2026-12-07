@@ -1,0 +1,16 @@
+{
+	"name": "playlist-tags",
+	"version": "2.0.0",
+	"private": true,
+	"description": "Tag playlists and find them again with boolean tag searches.",
+	"type": "module",
+	"scripts": {
+		"build": "vp pack",
+		"watch": "vp pack --watch"
+	},
+	"dependencies": {
+		"idb": "^8.0.4",
+		"marked": "^18.4.0",
+		"minisearch": "^7.2.0"
+	}
+}

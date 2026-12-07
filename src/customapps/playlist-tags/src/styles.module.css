@@ -1,0 +1,334 @@
+.app {
+	padding: 16px var(--content-spacing, 24px) 32px;
+	color: var(--spice-text, var(--text-base, #fff));
+}
+
+.header {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding-block: 8px;
+	background-color: var(--spice-main, var(--background-base, #121212));
+}
+
+.content {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding-top: 8px;
+}
+
+.toolbar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.spacer {
+	flex: 1;
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.chips.scrollable {
+	flex-wrap: nowrap;
+	overflow-x: auto;
+	padding-bottom: 4px;
+	scrollbar-width: thin;
+}
+
+.chip-wrapper {
+	display: inline-flex;
+	flex-shrink: 0;
+}
+
+/* Spotify's chip has a bottom margin for its own wrapped rows */
+.chip-wrapper > * {
+	margin: 0;
+}
+
+.chip.excluded {
+	text-decoration: line-through;
+}
+
+.chip.fallback {
+	padding: 4px 12px;
+	border: none;
+	border-radius: 9999px;
+	background-color: var(--background-tinted-base, rgba(255, 255, 255, 0.07));
+	color: inherit;
+	font: inherit;
+	font-size: 0.875rem;
+	cursor: pointer;
+}
+
+.chip.fallback:hover {
+	background-color: var(--background-tinted-highlight, rgba(255, 255, 255, 0.1));
+}
+
+.chip.fallback.selected {
+	background-color: var(--spice-text, #fff);
+	color: var(--spice-main, #000);
+}
+
+.icon-button {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	background: none;
+	color: var(--spice-subtext, var(--text-subdued, #b3b3b3));
+	cursor: pointer;
+}
+
+.icon-button:hover {
+	color: var(--spice-text, var(--text-base, #fff));
+	transform: scale(1.06);
+}
+
+.icon-button.active {
+	color: var(--spice-button-active, var(--text-bright-accent, #1ed760));
+}
+
+.play-button {
+	width: 48px;
+	height: 48px;
+	background-color: var(--spice-button-active, var(--background-press, #1ed760));
+	color: var(--spice-main, #000);
+}
+
+.play-button:hover {
+	color: var(--spice-main, #000);
+}
+
+.search {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	padding: 0 16px;
+	border: 1px solid transparent;
+	border-radius: 9999px;
+	background-color: var(--background-elevated-base, #1f1f1f);
+	color: var(--spice-subtext, var(--text-subdued, #b3b3b3));
+}
+
+.search:hover {
+	border-color: var(--decorative-subdued, #292929);
+	background-color: var(--background-elevated-highlight, #2a2a2a);
+}
+
+.search:focus-within {
+	border-color: var(--spice-text, #fff);
+	color: var(--spice-text, #fff);
+}
+
+.input {
+	flex: 1;
+	min-width: 0;
+	height: 44px;
+	padding: 0;
+	border: none;
+	outline: none;
+	background: none;
+	color: var(--spice-text, var(--text-base, #fff));
+	font: inherit;
+}
+
+/* chromium's clear button is a blue gradient, redrawn as a gray X that follows the theme */
+.input::-webkit-search-cancel-button {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	appearance: none;
+	background-color: var(--spice-subtext, var(--text-subdued, #b3b3b3));
+	cursor: pointer;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='%23000' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E")
+		center / contain no-repeat;
+}
+
+.input::-webkit-search-cancel-button:hover {
+	background-color: var(--spice-text, var(--text-base, #fff));
+}
+
+.dropdown,
+.select,
+.button {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border: none;
+	border-radius: 4px;
+	background: none;
+	color: var(--spice-subtext, var(--text-subdued, #b3b3b3));
+	font: inherit;
+	font-size: 0.875rem;
+	cursor: pointer;
+}
+
+.dropdown:hover,
+.select:hover {
+	color: var(--spice-text, var(--text-base, #fff));
+}
+
+.button {
+	border: 1px solid var(--spice-subtext, #7c7c7c);
+	border-radius: 9999px;
+	color: var(--spice-text, var(--text-base, #fff));
+	font-weight: 700;
+}
+
+.button:hover {
+	border-color: var(--spice-text, #fff);
+	transform: scale(1.04);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 8px;
+	transition: opacity 0.2s;
+}
+
+/* without min-width: 0 long titles widen their column, cards fill their cell so a row's cards are equally tall */
+.card {
+	min-width: 0;
+}
+
+.card > * {
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+}
+
+.grid.loading {
+	opacity: 0.6;
+}
+
+.card-description {
+	display: -webkit-box;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	color: var(--spice-subtext, var(--text-subdued, #b3b3b3));
+	font-size: 0.875rem;
+}
+
+.fallback-card {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	width: 100%;
+	padding: 12px;
+	border: none;
+	border-radius: 6px;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.fallback-card:hover {
+	background-color: var(--background-tinted-base, rgba(255, 255, 255, 0.07));
+}
+
+.fallback-card img,
+.fallback-card .placeholder {
+	width: 100%;
+	aspect-ratio: 1;
+	margin-bottom: 4px;
+	border-radius: 4px;
+	background-color: var(--background-elevated-base, #1f1f1f);
+	object-fit: cover;
+}
+
+.fallback-card .name {
+	overflow: hidden;
+	font-weight: 700;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.message {
+	margin: 32px auto;
+	color: var(--spice-subtext, var(--text-subdued, #b3b3b3));
+	text-align: center;
+}
+
+.message ul {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-top: 8px;
+	text-align: start;
+}
+
+.message code {
+	padding: 1px 4px;
+	border-radius: 4px;
+	background-color: var(--background-tinted-base, rgba(255, 255, 255, 0.07));
+	color: var(--spice-text, #fff);
+}
+
+.readme {
+	max-width: 900px;
+	margin: 0 auto;
+	line-height: 1.6;
+}
+
+.readme img {
+	max-width: 100%;
+}
+
+.readme > * + * {
+	margin-top: 16px;
+}
+
+/* tags on playlist pages */
+.playlist-page {
+	padding-bottom: 16px;
+}
+
+/* add tags dialog */
+.dialog {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.dialog-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.dialog .input {
+	height: 40px;
+	padding: 0 12px;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	background-color: var(--background-tinted-base, rgba(255, 255, 255, 0.07));
+}
+
+.dialog .input:focus {
+	border-color: var(--spice-text, #fff);
+}
