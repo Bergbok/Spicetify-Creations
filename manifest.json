@@ -1,0 +1,42 @@
+[
+	{
+		"name": "Auto Skip Tracks by Duration",
+		"description": "Automatically skips tracks that are shorter or longer than a configurable duration.",
+		"preview": "src/extensions/auto-skip-tracks-by-duration/preview.png",
+		"readme": "src/extensions/auto-skip-tracks-by-duration/README.md",
+		"main": "https://github.com/Bergbok/Spicetify-Creations/releases/download/auto-skip-tracks-by-duration-v1.0.0/auto-skip-tracks-by-duration.js",
+		"authors": [
+			{
+				"name": "Bergbok",
+				"url": "https://github.com/Bergbok"
+			}
+		],
+		"tags": ["autoskip"]
+	},
+	{
+		"name": "History Shortcut",
+		"description": "Adds a navigation shortcut that toggles the \"Recently played\" panel.",
+		"preview": "src/customapps/history-shortcut/preview.png",
+		"readme": "src/customapps/history-shortcut/README.md",
+		"authors": [
+			{
+				"name": "Bergbok",
+				"url": "https://github.com/Bergbok"
+			}
+		],
+		"tags": ["shortcut"]
+	},
+	{
+		"name": "Playlist Tags",
+		"description": "Tag playlists and find them again with boolean tag searches.",
+		"preview": "src/customapps/playlist-tags/preview.png",
+		"readme": "src/customapps/playlist-tags/README.md",
+		"authors": [
+			{
+				"name": "Bergbok",
+				"url": "https://github.com/Bergbok"
+			}
+		],
+		"tags": ["tags", "playlists", "organization"]
+	}
+]
