@@ -1,0 +1,154 @@
+name: Publish
+run-name: Publish ${{ github.ref_name }}
+
+on:
+  push:
+    tags:
+      - '*-v*.*.*'
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.info.outputs.name }}
+      version: ${{ steps.info.outputs.version }}
+      directory: ${{ steps.info.outputs.directory }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Get release info
+        id: info
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          NAME="${TAG%-v*}"
+          VERSION="${TAG##*-v}"
+          DIRECTORY=$(find src/customapps src/extensions -mindepth 1 -maxdepth 1 -type d -name "$NAME" | head -n 1)
+
+          if [ -z "$DIRECTORY" ]; then
+            echo "::error::There's no src/customapps/$NAME or src/extensions/$NAME directory"
+            exit 1
+          fi
+
+          PACKAGE_VERSION=$(jq -r .version "$DIRECTORY/package.json")
+          if [ "$PACKAGE_VERSION" != "$VERSION" ]; then
+            echo "::error::Tag version $VERSION doesn't match $DIRECTORY/package.json version $PACKAGE_VERSION"
+            exit 1
+          fi
+
+          {
+            echo "name=$NAME"
+            echo "version=$VERSION"
+            echo "directory=$DIRECTORY"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          cache: true
+
+      - name: Check
+        run: vp check
+
+      - name: Test
+        run: vp test
+
+      - name: Build
+        env:
+          NAME: ${{ steps.info.outputs.name }}
+        run: vp run --filter "$NAME" build
+
+      - name: Package
+        env:
+          NAME: ${{ steps.info.outputs.name }}
+          DIRECTORY: ${{ steps.info.outputs.directory }}
+        run: |
+          mkdir release
+          if [ -d "$DIRECTORY/dist/$NAME" ]; then
+            (cd "$DIRECTORY/dist" && zip -r "$GITHUB_WORKSPACE/release/$NAME.zip" "$NAME")
+          else
+            cp "$DIRECTORY/dist/$NAME.js" release/
+          fi
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: release
+          path: release/
+          if-no-files-found: error
+
+  github-release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      NAME: ${{ needs.build.outputs.name }}
+      VERSION: ${{ needs.build.outputs.version }}
+      DIRECTORY: ${{ needs.build.outputs.directory }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: release
+          path: release
+
+      - name: Find previous release of this project
+        id: previous
+        run: |
+          PREVIOUS_TAG=$(git tag --list "$NAME-v*" --sort=-version:refname | grep -vx "$NAME-v$VERSION" | head -n 1 || true)
+          echo "tag=$PREVIOUS_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Generate release notes
+        id: release-notes
+        uses: actions/github-script@v9.0.0
+        env:
+          PREVIOUS_TAG: ${{ steps.previous.outputs.tag }}
+        with:
+          result-encoding: string
+          script: |
+            const { data } = await github.rest.repos.generateReleaseNotes({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              tag_name: context.ref.replace('refs/tags/', ''),
+              ...(process.env.PREVIOUS_TAG && { previous_tag_name: process.env.PREVIOUS_TAG })
+            });
+            return data.body;
+
+      - name: Create CHANGELOG.md
+        env:
+          NOTES: ${{ steps.release-notes.outputs.result }}
+          PREVIOUS_TAG: ${{ steps.previous.outputs.tag }}
+        run: |
+          RANGE="${PREVIOUS_TAG:+$PREVIOUS_TAG..}HEAD"
+          COMMITS=$(git log "$RANGE" --reverse --pretty=format:'- %s (%h)' -- "$DIRECTORY")
+
+          {
+            if [ -n "$COMMITS" ]; then
+              printf '## Commits\n\n%s\n\n' "$COMMITS"
+            fi
+            printf '%s\n' "$NOTES"
+          } > CHANGELOG.md
+
+      - name: Release
+        uses: softprops/action-gh-release@v3.0.5
+        with:
+          name: ${{ env.NAME }} v${{ env.VERSION }}
+          body_path: CHANGELOG.md
+          files: release/*
+          fail_on_unmatched_files: true
+          prerelease: ${{ startsWith(env.VERSION, '0.') }}
+          make_latest: true
