@@ -1,0 +1,11 @@
+{
+	"name": "auto-skip-tracks-by-duration",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Automatically skips tracks that are shorter or longer than a configurable duration.",
+	"type": "module",
+	"scripts": {
+		"build": "vp pack",
+		"watch": "vp pack --watch"
+	}
+}
