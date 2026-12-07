@@ -1,0 +1,31 @@
+{
+	"include": ["src/**/*", "vite.config.ts"],
+	"compilerOptions": {
+		// Type Checking
+		"noFallthroughCasesInSwitch": true,
+		"noImplicitOverride": true,
+		"noUncheckedIndexedAccess": true,
+		"strict": true,
+
+		// Modules
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"allowImportingTsExtensions": true,
+		"resolveJsonModule": true,
+		"paths": { "@/*": ["./src/*"] },
+		"types": ["node", "react", "vite-plus/pack/client"],
+
+		// Emit
+		"noEmit": true,
+
+		// Interop Constraints
+		"isolatedModules": true,
+		"verbatimModuleSyntax": true,
+
+		// Language and Environment
+		"jsx": "react-jsx",
+		"lib": ["ES2023", "DOM", "DOM.Iterable"],
+		"target": "ES2022",
+		"useDefineForClassFields": true
+	}
+}

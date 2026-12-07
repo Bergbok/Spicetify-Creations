@@ -1,0 +1,151 @@
+.settings {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	color: var(--spice-text, var(--text-base, #fff));
+}
+
+.heading {
+	margin: 0 0 8px;
+	font-size: 1.125rem;
+	font-weight: 700;
+}
+
+.row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 8px 0;
+}
+
+.row.wide {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 8px;
+}
+
+.label {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.description {
+	color: var(--spice-subtext, var(--text-subdued, #b3b3b3));
+	font-size: 0.8125rem;
+}
+
+.input {
+	flex-shrink: 0;
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 6px 12px;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	background-color: var(--background-tinted-base, rgba(255, 255, 255, 0.07));
+	color: inherit;
+	font: inherit;
+}
+
+input.input {
+	width: 12em;
+}
+
+textarea.input {
+	width: 100%;
+	resize: vertical;
+	font-family: monospace;
+}
+
+.input:hover {
+	border-color: var(--spice-subtext, #727272);
+}
+
+.input:focus {
+	border-color: var(--spice-text, #fff);
+	outline: none;
+}
+
+.toggle {
+	position: relative;
+	flex-shrink: 0;
+	width: 40px;
+	height: 24px;
+	margin: 0;
+	border-radius: 12px;
+	background-color: var(--spice-button-disabled, #727272);
+	cursor: pointer;
+	appearance: none;
+	transition: background-color 0.15s;
+}
+
+.toggle::before {
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background-color: #fff;
+	content: '';
+	transition: transform 0.15s;
+}
+
+.toggle:checked {
+	background-color: var(--spice-button-active, #1ed760);
+}
+
+.toggle:checked::before {
+	transform: translateX(16px);
+}
+
+.button {
+	flex-shrink: 0;
+	padding: 6px 16px;
+	border: 1px solid var(--spice-subtext, #7c7c7c);
+	border-radius: 9999px;
+	background: none;
+	color: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.button:hover {
+	border-color: var(--spice-text, #fff);
+	transform: scale(1.04);
+}
+
+.button.danger {
+	border-color: var(--spice-notification-error, #e91429);
+	color: var(--spice-notification-error, #e91429);
+}
+
+.button.primary {
+	border-color: transparent;
+	background-color: var(--spice-button-active, #1ed760);
+	color: var(--spice-main, #000);
+}
+
+.button.primary.danger {
+	background-color: var(--spice-notification-error, #e91429);
+	color: #fff;
+}
+
+.confirm {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	color: var(--spice-text, var(--text-base, #fff));
+}
+
+.confirm p {
+	margin: 0;
+	white-space: pre-line;
+}
+
+.confirm-buttons {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}

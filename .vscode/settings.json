@@ -1,0 +1,17 @@
+{
+	"editor.codeActionsOnSave": {
+		"source.fixAll": "explicit"
+	},
+	"editor.defaultFormatter": "oxc.oxc-vscode",
+	"editor.formatOnSave": true,
+	"explorer.fileNesting.enabled": true,
+	"explorer.fileNesting.patterns": {
+		".editorconfig": "tsconfig.json",
+		".gitignore": ".gitattributes",
+		"package.json": "pnpm-lock.yaml, pnpm-workspace.yaml, vite.config.ts",
+		"README.md": "LICENSE.md"
+	},
+	"oxc.disableNestedConfig": true,
+	"oxc.fmt.configPath": "vite.config.ts",
+	"oxc.fmt.disableNestedConfig": true
+}

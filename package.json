@@ -1,0 +1,38 @@
+{
+	"name": "spicetify-creations",
+	"private": true,
+	"description": "Custom apps and extensions for Spicetify",
+	"license": "ISC",
+	"author": {
+		"name": "Bergbok",
+		"url": "https://github.com/Bergbok"
+	},
+	"repository": "github:Bergbok/Spicetify-Creations",
+	"type": "module",
+	"scripts": {
+		"build": "vp run -r build",
+		"dev": "vpx src/scripts/dev.ts",
+		"fmt": "vp fmt --disable-nested-config",
+		"fmt:check": "vp fmt --disable-nested-config --check",
+		"lint": "vp lint",
+		"lint:fix": "vp lint --fix",
+		"prepare": "vp config",
+		"update-types": "curl -fsSL -o src/lib/types/spicetify.d.ts https://raw.githubusercontent.com/spicetify/cli/main/globals.d.ts",
+		"watch": "vp run -r --parallel watch"
+	},
+	"devDependencies": {
+		"@bergbok/oxfmt-config": "^1.0.0",
+		"@types/node": "^24.0.0",
+		"@types/react": "^18.3.32",
+		"eslint-plugin-perfectionist": "^5.14.0",
+		"vite": "catalog:",
+		"vite-plus": "catalog:"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^12.0.0",
+			"onFail": "download"
+		}
+	}
+}
