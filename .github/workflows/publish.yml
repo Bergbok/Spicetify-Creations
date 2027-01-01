@@ -144,7 +144,7 @@ jobs:
           } > CHANGELOG.md
 
       - name: Release
-        uses: softprops/action-gh-release@v3.0.5
+        uses: softprops/action-gh-release@v3.1.1
         with:
           name: ${{ env.NAME }} v${{ env.VERSION }}
           body_path: CHANGELOG.md
