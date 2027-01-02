@@ -22,7 +22,7 @@
 	},
 	"devDependencies": {
 		"@bergbok/oxfmt-config": "^1.0.0",
-		"@types/node": "^26.6.11",
+		"@types/node": "^26.6.12",
 		"@types/react": "^18.3.33",
 		"eslint-plugin-perfectionist": "^5.14.0",
 		"vite": "catalog:",
