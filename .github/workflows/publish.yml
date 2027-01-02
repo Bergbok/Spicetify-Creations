@@ -51,7 +51,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Setup Vite+
-        uses: voidzero-dev/setup-vp@v1.22.0
+        uses: voidzero-dev/setup-vp@v1.23.3
         with:
           cache: true
 
