@@ -11,6 +11,6 @@
 	"dependencies": {
 		"idb": "^8.0.4",
 		"marked": "^18.4.5",
-		"minisearch": "^7.2.0"
+		"minisearch": "^7.3.0"
 	}
 }
